@@ -2,6 +2,7 @@
 import contextlib
 import importlib.util
 import io
+import json
 from pathlib import Path
 import shutil
 import tempfile
@@ -260,6 +261,14 @@ class BuildTests(unittest.TestCase):
         self.assertIn('retovla 그림을 원본 크기로 보기', ko)
 
     def test_accepted_paper_does_not_present_preprint_date_as_journal_date(self):
+        # Keep the accepted-only case independent of later publication updates.
+        papers = builder.read_json("content/publications.json")
+        paper = next(p for p in papers if p["id"] == "spacecraft-berthing")
+        paper.update(status="accepted", date="2026-06",
+                     date_note="First posted on SSRN: June 26, 2026",
+                     url="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6999268")
+        paper["links"] = [{"label": "Paper", "url": paper["url"]}]
+        (self.root / "content/publications.json").write_text(json.dumps(papers))
         self.build()
         for prefix in ("", "ko/"):
             page = (self.root / prefix / "research/index.html").read_text()

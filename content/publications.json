@@ -1,12 +1,12 @@
 [
   {
     "id": "spacecraft-berthing",
-    "title": "Depth-Fused Imitation Learning for Manipulator-Assisted Spacecraft Berthing",
-    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6999268",
+    "title": "Depth-fused imitation learning for manipulator-assisted spacecraft berthing",
+    "url": "https://doi.org/10.1016/j.ast.2026.114205",
     "authors": "Jiyeon Koo, <strong>Taewan Cho</strong>, Chansoo Son, Andrew Jaeyong Choi",
     "venue": "Aerospace Science and Technology",
-    "date": "2026-06",
-    "date_note": "First posted on SSRN: June 26, 2026",
+    "date": "2027-02",
+    "date_note": "Journal issue: February 2027; Volume 181, Article 114205",
     "summary": "Fusing monocular depth with multi-view RGB observations to improve a diffusion policy's tolerance to camera loss in simulated spacecraft berthing.",
     "image": "assets/spacecraft-berthing.png",
     "image_alt": "Spacecraft berthing policy figure: multi-view RGB and monocular depth features condition a diffusion policy for manipulator control",
@@ -15,12 +15,11 @@
     "links": [
       {
         "label": "Paper",
-        "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6999268"
+        "url": "https://doi.org/10.1016/j.ast.2026.114205"
       }
     ],
     "summary_ko": "단안 깊이와 다중 시점 RGB 관측을 결합해 시뮬레이션 우주선 버딩 작업에서 diffusion policy의 카메라 손실에 대한 강건성을 높입니다.",
-    "image_alt_ko": "우주선 버딩 정책 구조: 다중 시점 RGB와 단안 깊이 특징을 조건으로 diffusion policy가 로봇 팔을 제어합니다",
-    "status": "accepted"
+    "image_alt_ko": "우주선 버딩 정책 구조: 다중 시점 RGB와 단안 깊이 특징을 조건으로 diffusion policy가 로봇 팔을 제어합니다"
   },
   {
     "id": "spaceclipv2",

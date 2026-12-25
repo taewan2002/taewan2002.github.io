@@ -183,6 +183,18 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn("An English paragraph.", page)
         self.assertNotIn('hreflang="en"', page)
 
+    def test_interests_link_to_the_same_scholar_labels_in_both_languages(self):
+        self.build()
+        topics = builder.read_json("content/profile.json")["interests"]
+        for lang, prefix in (("en", ""), ("ko", "ko")):
+            for path in ("index.html", "research/index.html"):
+                page = (self.root / prefix / path).read_text()
+                self.assertEqual(page.count("mauthors=label:"), len(topics))
+                for topic in topics:
+                    url = ("https://scholar.google.co.kr/citations?view_op=search_authors"
+                           f"&hl={lang}&mauthors=label:{topic['label']}")
+                    self.assertIn(f'<a href="{builder.esc(url)}">{builder.esc(topic[lang])}</a>', page)
+
     def test_publication_titles_and_urls_stay_original_in_korean(self):
         self.build()
         ko = (self.root / "ko/research/index.html").read_text()

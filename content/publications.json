@@ -153,6 +153,58 @@
     "image_alt_ko": "W자형 AI/ML 보증 절차: 요구사항, 데이터 관리, 모델 학습, 구현과 검증을 피드백 루프로 연결합니다"
   },
   {
+    "id": "i-cam-see-you",
+    "title": "I Cam See You: Tell Once, Monitor with a Single Policy",
+    "url": "https://arxiv.org/abs/2612.09412",
+    "authors": "Minjae Kwon, <strong>Taewan Cho</strong>, Woojin Kim, Andrew Jaeyong Choi",
+    "venue": "Preprint",
+    "date": "2026-12",
+    "date_note": "First arXiv submission on December 6, 2026",
+    "summary": "An operator describes what to monitor once. Cameras then use saved positions and reference images to return to the same views of factory equipment.",
+    "image": "assets/i-cam-see-you.png",
+    "image_alt": "Three cameras locate a red van from a text description, save a reference view, and revisit the target.",
+    "image_width": 1940,
+    "image_height": 684,
+    "links": [
+      {
+        "label": "Paper",
+        "url": "https://arxiv.org/abs/2612.09412"
+      },
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.co.kr/citations?view_op=view_citation&hl=ko&user=p2SmaqwAAAAJ&citation_for_view=p2SmaqwAAAAJ:Se3iqnhoufwC"
+      }
+    ],
+    "summary_ko": "작업자가 관찰할 설비를 자연어로 한 번 지정하면, 여러 카메라가 저장한 위치와 기준 영상을 바탕으로 같은 구도를 반복해서 촬영합니다.",
+    "image_alt_ko": "카메라 세 대가 ‘빨간 밴’이라는 요청에 따라 대상을 찾고 기준 영상을 저장한 뒤 같은 구도로 돌아가는 과정"
+  },
+  {
+    "id": "wearable-cognitive-screening",
+    "title": "Stable and Interpretable Cognitive Status Screening Using Longitudinal Wearable Data",
+    "url": "https://doi.org/10.21203/rs.3.rs-11111108/v1",
+    "authors": "Haeun Kim, <strong>Taewan Cho</strong>, Andrew Jaeyong Choi, Seon-Heui Lee",
+    "venue": "Preprint",
+    "date": "2026-10",
+    "date_note": "First posted on Research Square on October 20, 2026",
+    "summary": "A two-stage model uses activity and sleep patterns recorded by wearable devices to distinguish normal cognition, mild cognitive impairment, and dementia.",
+    "image": "assets/wearable-cognitive-screening.jpg",
+    "image_alt": "The model first screens for dementia, then distinguishes mild cognitive impairment from normal cognition using seven-day windows of wearable data.",
+    "image_width": 1344,
+    "image_height": 668,
+    "links": [
+      {
+        "label": "Paper",
+        "url": "https://doi.org/10.21203/rs.3.rs-11111108/v1"
+      },
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.co.kr/citations?view_op=view_citation&hl=ko&user=p2SmaqwAAAAJ&citation_for_view=p2SmaqwAAAAJ:roLk4NBRz8UC"
+      }
+    ],
+    "summary_ko": "웨어러블 기기로 장기간 기록한 활동과 수면 패턴을 바탕으로 정상 인지, 경도인지장애, 치매를 두 단계에 걸쳐 구분합니다.",
+    "image_alt_ko": "7일 단위로 정리한 웨어러블 데이터로 먼저 치매 여부를 선별하고 이후 경도인지장애와 정상 인지를 구분하는 모델 구조"
+  },
+  {
     "id": "geobridge-vla",
     "title": "GeoBridge-VLA: Geometry-Aware Residual Adaptation for Vision-Language-Action Models",
     "url": "https://arxiv.org/abs/2610.05026",

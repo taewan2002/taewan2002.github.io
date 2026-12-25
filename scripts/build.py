@@ -233,17 +233,21 @@ def build(include_drafts=False):
     for lang in LANGUAGES:
         copy = translations[lang]
         common = {**copy, **profile_links, "prefix": prefix(lang), "display_name": esc(names[lang])}
-        interests = profile["interests_ko"] if lang == "ko" else profile["interests"]
+        interests = "".join(
+            f'<li><a href="https://scholar.google.co.kr/citations?view_op=search_authors'
+            f'&amp;hl={lang}&amp;mauthors=label:{esc(topic["label"])}">{esc(topic[lang])}</a></li>'
+            for topic in profile["interests"]
+        )
         home = template("home.html", **common,
             featured_project_summary=project_summary_html(featured_project, lang),
-            home_interests="".join(f'<li>{esc(k)}</li>' for k in interests),
+            home_interests=interests,
             selected_papers="".join(selected_html(by_id[k], lang) for k in profile["selected_papers"]),
             recent_posts=post_list(posts[:3], lang, copy, home=True))
         home += '<script src="/assets/legacy-links.js" defer></script>'
         page("index.html", "about", copy["home_title"], copy["home_description"], home, lang)
         bio = profile["bio_ko"] if lang == "ko" else profile["bio"]
         research = template("research.html", **common, bio=bio,
-            interests="".join(f'<li>{esc(k)}</li>' for k in interests), paper_count=len(papers),
+            interests=interests, paper_count=len(papers),
             papers="".join(paper_html(p, lang, copy) for p in papers), patents=template("patents.html", **copy))
         page("research/index.html", "research", copy["nav_research"] + " — " + names[lang], copy["research_description"], research, lang)
         page("company/index.html", "company", copy["nav_company"] + " — " + names[lang], copy["company_summary"],

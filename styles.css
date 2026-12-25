@@ -119,7 +119,8 @@ nav a[aria-current="page"]{color:var(--ink)}
 .research-intro{max-width:860px;padding:0 0 3.8rem;font-size:.95rem;color:var(--muted)}
 .research-intro strong{font-weight:500;color:var(--ink)}
 .research-keywords{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.6rem;margin:1.5rem 0 0}
-.research-keywords li{font-family:monospace;font-size:.65rem;border:1px solid var(--line);padding:.45rem .8rem}
+.research-keywords a{display:block;text-decoration:none;font-family:monospace;font-size:.65rem;border:1px solid var(--line);padding:.45rem .8rem}
+.research-keywords a:hover,.research-keywords a:focus-visible{border-color:currentColor}
 .list-heading{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding-bottom:1.5rem;border-bottom:1px solid var(--line)}
 .list-heading h2{font-size:1.9rem}
 .list-heading p{color:var(--muted);font-size:.7rem;margin:0}

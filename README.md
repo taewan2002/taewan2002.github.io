@@ -37,7 +37,7 @@ python3 -m venv .venv
 - 기본 진입 언어는 영어입니다. 기존 주소(`/`, `/research/` 등)는 영어이며, `/ko/`, `/ko/research/` 등은 한국어입니다.
 - 오른쪽 위 EN / KO 버튼은 현재 페이지와 앵커를 유지하며 언어를 전환합니다. 내부 링크도 선택한 언어를 유지합니다. 메뉴 이름은 두 언어에서 About / Research / Company / Project / Blog로 통일합니다.
 - 공통 UI 문구는 `content/site-copy.json`의 `en`/`ko`에서 관리합니다. 두 언어의 키를 맞춰야 합니다.
-- 연구 소개와 관심사는 `content/profile.json`의 `bio`/`bio_ko`, `interests`/`interests_ko`를 사용합니다.
+- Research 소개는 `content/profile.json`의 `bio`/`bio_ko`, 홈 소개는 `content/site-copy.json`에서 수정합니다. 두 페이지의 관심 분야는 `content/profile.json`의 `interests`에서 영어·한국어 이름과 Google Scholar 검색용 `label`을 함께 관리합니다.
 - 논문 제목·저자·학회명은 원문을 유지하며, 요약은 `summary`/`summary_ko`로 나눕니다.
 - 오픈소스 설명은 `description`/`detail`이 한국어, `description_en`/`detail_en`이 영어입니다. 분류는 `kind`/`kind_ko`입니다.
 - 블로그는 EN / KO에 맞춰 준비된 언어판의 제목·소개·본문을 표시합니다. 번역본이 없으면 원문을 표시하며, 자동 번역하지 않습니다. RSS에는 원문 링크로 글이 한 번씩만 들어갑니다.
@@ -86,7 +86,6 @@ draft: true
 - 회사 내용은 `content/company.json`에서 영어·한국어를 함께 관리합니다. `sources`는 공식 홈페이지의 근거 링크이며, `source_checked`는 내용을 마지막으로 대조한 날짜입니다. `source_document`에는 제작자가 제공한 회사 리플릿의 버전을 기록합니다. 사례는 회사가 공개한 프로젝트를 요약하며 개인 단독 실적으로 표기하지 않습니다.
 - 이미지의 출처는 `ASSET-SOURCES.md`, 논문 날짜의 기준은 `PUBLICATION-DATES.md`에 기록합니다.
 
-기존 논문 10편의 저자·순서·날짜·원문 링크와 특허 정보를 유지했습니다.
 기존 홈페이지의 개별 논문·특허 해시 링크는 이동한 Research 페이지로 연결합니다.
 이전 로컬 시안의 `/open-source/`는 언어와 앵커를 유지하면서 `/project/`로 이동합니다.
 

@@ -1,4 +1,18 @@
-<header class="page-heading"><p class="eyebrow">$research_eyebrow</p><h1>$nav_research</h1><p class="page-lead">$research_lead</p></header>
-<section class="research-intro" aria-label="$research_background"><p>$bio</p><ul class="research-keywords">$interests</ul></section>
-<section id="publications" aria-labelledby="publications-title"><div class="list-heading"><h2 id="publications-title">$publications_label <span class="count">$paper_count</span></h2><p>$equal_contribution</p></div><div class="papers">$papers</div><a class="text-link" href="$scholar">Google Scholar ↗</a></section>
+<header class="research-heading">
+  <div class="research-title">
+    <h1>$nav_research</h1>
+    <a class="text-link" href="$scholar">Google Scholar <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="research-intro">
+    <p>$bio</p>
+    <ul class="research-keywords" aria-label="$interests_label">$interests</ul>
+  </div>
+</header>
+<section id="publications" aria-labelledby="publications-title">
+  <div class="list-heading">
+    <h2 id="publications-title">$publications_label <span class="count">$paper_count</span></h2>
+    <p>$equal_contribution</p>
+  </div>
+  <div class="papers">$papers</div>
+</section>
 $patents

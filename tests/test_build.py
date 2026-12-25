@@ -94,10 +94,15 @@ class BuildTests(unittest.TestCase):
 
     def test_company_and_research_contacts_are_distinct_in_both_languages(self):
         self.build()
-        for path in ("index.html", "ko/index.html"):
+        translations = builder.read_json("content/site-copy.json")
+        for lang, path in (("en", "index.html"), ("ko", "ko/index.html")):
             page = (self.root / path).read_text()
-            self.assertIn('technoking@plaid.ai.kr', page)
-            self.assertIn('taewan2002@kaist.ac.kr', page)
+            profile = page.split('class="profile-card"', 1)[1].split('</div>', 1)[0]
+            copy = translations[lang]
+            self.assertIn(copy["collaboration_invite"], profile)
+            self.assertIn(f'<dt>{copy["research_contact"]}</dt><dd>taewan2002@kaist.ac.kr</dd>', profile)
+            self.assertIn(f'<dt>{copy["business_contact"]}</dt><dd>technoking@plaid.ai.kr</dd>', profile)
+            self.assertNotIn("mailto:", profile)
             company_section = page.split('id="company"', 1)[1]
             self.assertIn('technoking@plaid.ai.kr', company_section)
             self.assertNotIn('taewan2002@kaist.ac.kr', company_section)
@@ -183,17 +188,19 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn("An English paragraph.", page)
         self.assertNotIn('hreflang="en"', page)
 
-    def test_interests_link_to_the_same_scholar_labels_in_both_languages(self):
+    def test_scholar_topic_links_appear_only_on_research_pages(self):
         self.build()
         topics = builder.read_json("content/profile.json")["interests"]
         for lang, prefix in (("en", ""), ("ko", "ko")):
-            for path in ("index.html", "research/index.html"):
-                page = (self.root / prefix / path).read_text()
-                self.assertEqual(page.count("mauthors=label:"), len(topics))
-                for topic in topics:
-                    url = ("https://scholar.google.co.kr/citations?view_op=search_authors"
-                           f"&hl={lang}&mauthors=label:{topic['label']}")
-                    self.assertIn(f'<a href="{builder.esc(url)}">{builder.esc(topic[lang])}</a>', page)
+            home = (self.root / prefix / "index.html").read_text()
+            self.assertNotIn("research-keywords", home)
+            self.assertNotIn("mauthors=label:", home)
+            page = (self.root / prefix / "research/index.html").read_text()
+            self.assertEqual(page.count("mauthors=label:"), len(topics))
+            for topic in topics:
+                url = ("https://scholar.google.co.kr/citations?view_op=search_authors"
+                       f"&hl={lang}&mauthors=label:{topic['label']}")
+                self.assertIn(f'<a href="{builder.esc(url)}">{builder.esc(topic[lang])}</a>', page)
 
     def test_publication_titles_and_urls_stay_original_in_korean(self):
         self.build()

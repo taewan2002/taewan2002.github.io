@@ -37,7 +37,7 @@ python3 -m venv .venv
 - 기본 진입 언어는 영어입니다. 기존 주소(`/`, `/research/` 등)는 영어이며, `/ko/`, `/ko/research/` 등은 한국어입니다.
 - 오른쪽 위 EN / KO 버튼은 현재 페이지와 앵커를 유지하며 언어를 전환합니다. 내부 링크도 선택한 언어를 유지합니다. 메뉴 이름은 두 언어에서 About / Research / Company / Project / Blog로 통일합니다.
 - 공통 UI 문구는 `content/site-copy.json`의 `en`/`ko`에서 관리합니다. 두 언어의 키를 맞춰야 합니다.
-- Research 소개는 `content/profile.json`의 `bio`/`bio_ko`, 홈 소개는 `content/site-copy.json`에서 수정합니다. 두 페이지의 관심 분야는 `content/profile.json`의 `interests`에서 영어·한국어 이름과 Google Scholar 검색용 `label`을 함께 관리합니다.
+- 홈 소개는 `content/site-copy.json`, Research 소개는 `content/profile.json`의 `bio`/`bio_ko`에서 수정합니다. Research 페이지에만 표시하는 관심 분야 링크는 `content/profile.json`의 `interests`에서 영어·한국어 이름과 Google Scholar 검색용 `label`을 함께 관리합니다.
 - 논문 제목·저자·학회명은 원문을 유지하며, 요약은 `summary`/`summary_ko`로 나눕니다.
 - 오픈소스 설명은 `description`/`detail`이 한국어, `description_en`/`detail_en`이 영어입니다. 분류는 `kind`/`kind_ko`입니다.
 - 블로그는 EN / KO에 맞춰 준비된 언어판의 제목·소개·본문을 표시합니다. 번역본이 없으면 원문을 표시하며, 자동 번역하지 않습니다. RSS에는 원문 링크로 글이 한 번씩만 들어갑니다.

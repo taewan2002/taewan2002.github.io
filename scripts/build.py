@@ -240,7 +240,6 @@ def build(include_drafts=False):
         )
         home = template("home.html", **common,
             featured_project_summary=project_summary_html(featured_project, lang),
-            home_interests=interests,
             selected_papers="".join(selected_html(by_id[k], lang) for k in profile["selected_papers"]),
             recent_posts=post_list(posts[:3], lang, copy, home=True))
         home += '<script src="/assets/legacy-links.js" defer></script>'

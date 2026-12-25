@@ -4,6 +4,7 @@ The layout is independently implemented in HTML/CSS. The monochrome palette, lar
 
 | Asset | Source and attribution |
 | --- | --- |
+| `assets/fonts/pretendard-1.3.9/` | [Pretendard Variable 1.3.9](https://github.com/orioncactus/pretendard/tree/v1.3.9) by Kil Hyung-jin. Dynamic subset stylesheet and WOFF2 files copied unchanged from the [official npm package](https://www.npmjs.com/package/pretendard/v/1.3.9). [SIL Open Font License 1.1](assets/fonts/pretendard-1.3.9/LICENSE.txt). |
 | `assets/human-researcher.png` | Existing Human Researcher banner, copied unchanged from the author's local repository `docs/assets/human-researcher-hero.png`. Project: https://github.com/taewan2002/human-researcher. |
 | `assets/portrait.jpg` | Taewan Cho's public GitHub profile image, downloaded unchanged from https://avatars.githubusercontent.com/u/89565530?v=4. |
 | `assets/plaid-labs.svg` | Official Plaid Labs navigation wordmark, copied unchanged from https://plaidlabs.ai/images/layout/gnb-logo.svg. Retained from the earlier site design. |

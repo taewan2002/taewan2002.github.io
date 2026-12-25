@@ -2,15 +2,18 @@
   <div class="profile-card">
     <figure class="portrait"><img src="/assets/portrait.jpg" alt="$portrait_alt" width="460" height="460" fetchpriority="high"></figure>
     <h1 id="name">$display_name</h1>
-    <p class="profile-email">$email</p>
+    <p class="profile-invite">$collaboration_invite</p>
+    <dl class="profile-emails">
+      <dt>$research_contact</dt><dd>$email</dd>
+      <dt>$business_contact</dt><dd>$company_email</dd>
+    </dl>
     <ul class="contact-links" aria-label="$profiles_label"><li><a href="$scholar">Google Scholar ↗</a></li><li><a href="$github">GitHub ↗</a></li><li><a href="$linkedin">LinkedIn ↗</a></li></ul>
   </div>
   <div class="intro-copy">
     <p class="eyebrow">$home_eyebrow</p>
     <h2 class="tagline">$tagline</h2>
-    <p class="intro-bio">$intro_research $intro_direction</p>
+    <p class="intro-bio">$intro_research</p>
     <p class="intro-bio">$intro_company</p>
-    <ul class="research-keywords" aria-label="$interests_label">$home_interests</ul>
   </div>
 </section>
 
